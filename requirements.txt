@@ -1,0 +1,29 @@
+
+# Deep Learning
+torch>=2.6.0
+torchvision>=0.21.0
+
+# Computer Vision and Pose Estimation
+ultralytics>=8.3.0
+opencv-python>=4.10.0
+Pillow>=10.0.0
+
+# Data Processing
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+scipy>=1.13.0
+
+# Configuration
+PyYAML>=6.0
+
+# Application
+streamlit>=1.40.0
+
+# Visualization
+matplotlib>=3.9.0
+
+# Development and Notebooks
+jupyter
+ipykernel
+tqdm

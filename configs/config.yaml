@@ -1,0 +1,65 @@
+
+project:
+  name: "Fall Detection and Tracking"
+  version: "1.0"
+
+# Pose estimation
+pose:
+  primary_model: "yolo26n-pose.pt"
+  comparison_model: "yolo11n-pose.pt"
+  confidence: 0.5
+  iou: 0.5
+  keypoints: 17
+  dimensions: 3
+
+# Multi-person tracking
+tracking:
+  primary_tracker: "bytetrack.yaml"
+  comparison_tracker: "botsort.yaml"
+  persist: true
+
+# Video processing
+video:
+  fps: null              # Read FPS from each video
+  window_seconds: 2.0
+  resize_width: 640
+
+# Keypoint sequences
+keypoints:
+  shape: [null, 17, 3]
+  confidence_threshold: 0.3
+  normalize: true
+
+# TCN model
+tcn:
+  input_features: 51     # 17 keypoints x 3 values
+  window_seconds: 2.0
+  batch_size: 32
+  learning_rate: 0.001
+  epochs: 50
+  num_classes: 2
+  classes:
+    - "normal"
+    - "fall"
+
+# Fall detection and alerts
+fall_detection:
+  threshold: null        # Determine using validation data
+  alert_duration_seconds: null
+  prediction_per_track: true
+
+# Application
+application:
+  title: "Fall Detection and Tracking"
+  device: "auto"         # CPU or available GPU
+  show_keypoints: true
+  show_tracking_ids: true
+  show_alerts: true
+  save_event_log: true
+
+# Project paths
+paths:
+  data: "data/"
+  notebooks: "notebooks/"
+  results: "results/"
+  models: "streamlit_app/models/"

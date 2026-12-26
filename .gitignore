@@ -221,3 +221,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Dataset and generated data
+data/raw/
+data/processed/
+data/**/*.mp4
+data/**/*.avi
+data/**/*.mov
+data/**/*.npy
+data/**/*.npz
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Experiment outputs
+runs/
+outputs/

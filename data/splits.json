@@ -1,0 +1,17 @@
+{
+  "dataset": "Le2i / ImViA Fall Detection Dataset",
+  "split_unit": "video",
+  "status": "pending_dataset_inspection",
+  "reserved_test_group": "Home_02",
+  "train_video_ids": [],
+  "validation_video_ids": [],
+  "test_video_ids": [],
+  "unannotated_video_ids": [],
+  "notes": [
+    "Splits must be made by video, never by frame.",
+    "Home_02 is reserved exclusively for final testing.",
+    "Do not assign videos until the downloaded dataset has been inspected.",
+    "Use the same split for GRU and TCN experiments.",
+    "Videos without annotations must not be treated as labelled training examples."
+  ]
+}

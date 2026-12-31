@@ -3,7 +3,13 @@ project:
   name: "Fall Detection and Tracking"
   version: "1.0"
 
-# Pose estimation
+dataset:
+  name: "Le2i / ImViA"
+  split_file: "data/splits.json"
+  split_unit: "video"
+  reserved_test_group: "Home_02"
+
+# Shared pose extraction settings
 pose:
   primary_model: "yolo26n-pose.pt"
   comparison_model: "yolo11n-pose.pt"
@@ -12,54 +18,80 @@ pose:
   keypoints: 17
   dimensions: 3
 
-# Multi-person tracking
+# Shared keypoint representation
+keypoints:
+  format: "[frames, 17, 3]"
+  coordinate_components:
+    - x
+    - y
+    - confidence
+  confidence_threshold: 0.3
+  normalize: true
+  normalization_method: "to_be_agreed"
+
+# Shared temporal input settings
+sequences:
+  duration_seconds: 2.0
+  organization: "per_track_id"
+  labeling_method: "to_be_agreed"
+  missing_keypoints: "to_be_agreed"
+
+# Tracking experiments
 tracking:
   primary_tracker: "bytetrack.yaml"
   comparison_tracker: "botsort.yaml"
   persist: true
 
-# Video processing
-video:
-  fps: null              # Read FPS from each video
-  window_seconds: 2.0
-  resize_width: 640
-
-# Keypoint sequences
-keypoints:
-  shape: [null, 17, 3]
-  confidence_threshold: 0.3
-  normalize: true
-
-# TCN model
-tcn:
-  input_features: 51     # 17 keypoints x 3 values
-  window_seconds: 2.0
-  batch_size: 32
-  learning_rate: 0.001
-  epochs: 50
+# Student A: GRU and rule-based baseline
+gru:
+  owner: "Student A"
+  input_features: 51
   num_classes: 2
   classes:
     - "normal"
     - "fall"
+  hyperparameters:
+    to_be_defined: true
 
-# Fall detection and alerts
-fall_detection:
-  threshold: null        # Determine using validation data
-  alert_duration_seconds: null
-  prediction_per_track: true
+rules:
+  owner: "Student A"
+  threshold: null
+  parameters:
+    to_be_defined: true
 
-# Application
-application:
-  title: "Fall Detection and Tracking"
-  device: "auto"         # CPU or available GPU
-  show_keypoints: true
-  show_tracking_ids: true
-  show_alerts: true
-  save_event_log: true
+# Student B: TCN
+tcn:
+  owner: "Student B"
+  input_features: 51
+  num_classes: 2
+  classes:
+    - "normal"
+    - "fall"
+  hyperparameters:
+    to_be_defined: true
 
-# Project paths
+# Shared evaluation
+evaluation:
+  metrics:
+    - "fall_precision"
+    - "fall_recall"
+    - "fall_f1"
+    - "false_alarms_per_minute"
+    - "detection_delay"
+    - "id_switches"
+    - "local_fps"
+  threshold_selection: "validation_set_only"
+  final_test_group: "Home_02"
+
+# Alert settings
+alerts:
+  probability_threshold: null
+  minimum_duration_seconds: null
+  per_track: true
+
+# Working directories
 paths:
-  data: "data/"
-  notebooks: "notebooks/"
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
   results: "results/"
   models: "streamlit_app/models/"

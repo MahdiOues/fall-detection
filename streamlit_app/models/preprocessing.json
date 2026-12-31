@@ -1,0 +1,35 @@
+{
+  "standardization": {
+    "formula": "x_std = (x_raw - feature_mean) / feature_std, per feature",
+    "mean_file": "feature_mean.npy",
+    "std_file": "feature_std.npy",
+    "fit_on": "training-split windows only (all frames in those windows)",
+    "input_dtype": "float16"
+  },
+  "pose_keypoints": [
+    "nose",
+    "left_eye",
+    "right_eye",
+    "left_ear",
+    "right_ear",
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist",
+    "right_wrist",
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+  ],
+  "missing_keypoints": "observed = finite (x,y) AND conf >= kpt_conf_threshold; missing points are linearly interpolated over time per keypoint and clamped to the nearest observed value; confidence feature set to 0 for imputed points",
+  "normalization": "per frame: centre on mid-hip = mean(left_hip, right_hip), divide by torso length = |mid_shoulder - mid_hip|; frames with torso length < 0.02 of the image diagonal or no observed keypoint become zeros",
+  "angles": "joint angles / pi (0 if any of the 3 points is unobserved); torso angle from vertical = atan2(|dx|, -dy) / pi (0 upright, 0.5 horizontal)",
+  "velocities": "finite differences per frame x fps_eff, image-normalized units per second, clipped to +/-10",
+  "short_clip_policy": "left zero-pad to WINDOW frames, is_real_frame = 0 on padded frames (raw feature index -1)",
+  "max_windows_per_video": 12,
+  "window_starts": "0, STRIDE, 2*STRIDE, ... plus a last window aligned to the clip end; then evenly subsampled to MAX_WINDOWS_PER_VIDEO"
+}
